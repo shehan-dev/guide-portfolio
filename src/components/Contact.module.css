@@ -1,7 +1,35 @@
-/* Split: the invitation on the left, one booking panel on the right. */
+/* Finale: an inset ink panel instead of a plain band. */
+.section {
+  padding-inline: clamp(8px, 1.6vw, 20px);
+}
+
+.panel {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-block: clamp(56px, 8vw, 104px);
+  border-radius: clamp(20px, 3vw, 36px);
+  transform-origin: center top;
+  will-change: transform;
+}
+
+/* Cursor light: a soft glow trailing the pointer. */
+.glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  width: 520px;
+  height: 520px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--primary) 28%, transparent) 0%, transparent 65%);
+  pointer-events: none;
+}
+
 .layout {
   display: grid;
-  gap: 32px clamp(40px, 6vw, 88px);
+  gap: 40px clamp(40px, 6vw, 88px);
   align-items: center;
 }
 
@@ -10,108 +38,259 @@
 }
 
 .head :global(.section-title) {
-  font-size: clamp(2.4rem, 4.8vw, 3.6rem);
+  font-size: clamp(2.4rem, 5.4vw, 4.2rem);
 }
 
-/* Booking panel: flat colour, no gradient. */
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  padding: clamp(24px, 3.5vw, 40px);
-  border-radius: var(--radius-md);
-  color: #fff;
-  background: #17784b;
-}
-
-.waRow {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.waBadge {
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.5);
-}
-
-.waText {
-  min-width: 0;
-}
-
-.waLabel {
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  opacity: 0.85;
-}
-
-.waNumber {
-  font-family: var(--font-serif);
-  font-size: clamp(1.6rem, 3.2vw, 2.3rem);
-  line-height: 1.15;
-  overflow-wrap: anywhere;
-}
-
+/* "Replies within …" with a live-status pulse. */
 .response {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 6px;
+  gap: 8px;
+  margin-top: 22px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
   font-size: 0.9rem;
-  opacity: 0.9;
+  color: var(--muted);
 }
 
-.waButton {
-  --btn-bg: #fff;
-  --btn-fg: #17784b;
-  align-self: flex-start;
+.pulse {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #25d366;
 }
 
-.waMagnet {
-  align-self: flex-start;
+.pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #25d366;
+  animation: pulse 2s var(--ease-in-out) infinite;
 }
 
-.waButton:hover {
-  --btn-bg: #f1f8f3;
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(3);
+    opacity: 0;
+  }
 }
 
-/* Secondary options, separated from WhatsApp by a light rule. */
-.alt {
+/* Channel cards */
+.cards {
+  display: grid;
+  gap: 16px;
+}
+
+.cell {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px 32px;
-  padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.25);
 }
 
-.altLink {
-  display: inline-flex;
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "badge label"
+    "badge value";
   align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  color: #fff;
+  column-gap: 16px;
+  row-gap: 2px;
+  width: 100%;
+  min-height: 96px;
+  padding: 22px 56px 22px 22px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
   text-decoration: none;
-  font-size: 0.95rem;
-  opacity: 0.92;
+  transition:
+    translate var(--dur-med) var(--ease-pop),
+    scale var(--dur-med) var(--ease-pop),
+    box-shadow var(--dur-med) var(--ease-in-out),
+    border-color var(--dur-med) var(--ease-in-out),
+    opacity var(--dur-med) var(--ease-in-out);
+}
+
+/* Colour fill that blooms from the badge corner on hover. */
+.card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 22px;
+  top: 50%;
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--primary) 16%, var(--surface));
+  transform: scale(0);
+  transition: transform var(--dur-xslow) var(--ease-expo);
+}
+
+.badge {
+  grid-area: badge;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  color: var(--primary);
+  transition:
+    rotate var(--dur-med) var(--ease-pop),
+    scale var(--dur-med) var(--ease-pop),
+    background-color var(--dur-med) var(--ease-in-out),
+    color var(--dur-med) var(--ease-in-out),
+    border-color var(--dur-med) var(--ease-in-out);
+}
+
+.label {
+  grid-area: label;
+  align-self: end;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.value {
+  grid-area: value;
+  align-self: start;
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  line-height: 1.25;
   overflow-wrap: anywhere;
 }
 
-.altLink strong {
-  font-weight: 600;
-  margin-right: 4px;
+.corner {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  margin-top: -9px;
+  color: var(--muted);
+  rotate: -45deg;
+  transition: rotate var(--dur-med) var(--ease-pop), translate var(--dur-med) var(--ease-pop), color var(--dur-med);
 }
 
-.altLink:hover {
-  opacity: 1;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+/* WhatsApp: the lead card, in its own green. */
+.cardWa {
+  --wa: #17784b;
+  grid-template-areas:
+    "badge label"
+    "badge value"
+    "go go";
+  row-gap: 4px;
+  padding: clamp(24px, 3vw, 34px);
+  border-color: transparent;
+  background: var(--wa);
+  color: #fff;
+}
+
+.cardWa::before {
+  background: #1d9a5f;
+  left: clamp(24px, 3vw, 34px);
+  top: clamp(24px, 3vw, 34px);
+  margin: 0;
+}
+
+.cardWa .badge {
+  width: 60px;
+  height: 60px;
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #fff;
+}
+
+.cardWa .label {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.cardWa .value {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.go {
+  grid-area: go;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 12px 22px;
+  border-radius: var(--radius-pill);
+  background: #fff;
+  color: var(--wa);
+  font-weight: 600;
+}
+
+.go svg {
+  transition: transform var(--dur-med) var(--ease-pop);
+}
+
+.card:focus-visible {
+  outline-offset: 4px;
+}
+
+/* The pop-up: lift, scale, the fill blooms, the badge spins in, the arrow points the way. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card:hover {
+    translate: 0 -10px;
+    scale: 1.03;
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.28);
+    border-color: color-mix(in srgb, var(--primary) 50%, var(--border));
+  }
+
+  .card:hover::before {
+    transform: scale(14);
+  }
+
+  .card:hover .badge {
+    rotate: -10deg;
+    scale: 1.1;
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
+  }
+
+  .cardWa:hover .badge {
+    background: #fff;
+    border-color: #fff;
+    color: var(--wa);
+  }
+
+  .card:hover .corner {
+    rotate: 0deg;
+    translate: 4px 0;
+    color: var(--primary);
+  }
+
+  .card:hover .go svg {
+    transform: translateX(5px);
+  }
+
+  /* Siblings step back so the hovered channel owns the moment. */
+  .cards:has(.card:hover) .card:not(:hover) {
+    scale: 0.97;
+    opacity: 0.7;
+  }
+}
+
+@media (min-width: 640px) {
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cellWide {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (min-width: 1000px) {

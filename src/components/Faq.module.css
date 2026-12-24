@@ -2,6 +2,7 @@
   display: grid;
   gap: 12px;
   align-items: start;
+  counter-reset: faq;
 }
 
 .list {
@@ -14,12 +15,58 @@
   border-radius: var(--radius-md);
   background: var(--bg);
   border: 1px solid var(--border);
-  transition: border-color var(--dur-med), box-shadow var(--dur-med);
+  transition:
+    border-color var(--dur-med),
+    box-shadow var(--dur-med),
+    translate var(--dur-med) var(--ease-pop);
 }
 
 .item[data-open] {
   border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .item:not([data-open]):hover {
+    translate: 0 -3px;
+    box-shadow: var(--shadow-sm);
+    border-color: color-mix(in srgb, var(--primary) 30%, var(--border));
+  }
+}
+
+/* Question number, filled in when its answer is open. */
+.num {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  transition:
+    background-color var(--dur-med) var(--ease-in-out),
+    color var(--dur-med) var(--ease-in-out),
+    border-color var(--dur-med) var(--ease-in-out),
+    scale var(--dur-med) var(--ease-pop);
+}
+
+.num::before {
+  counter-increment: faq;
+  content: counter(faq, decimal-leading-zero);
+}
+
+.item[data-open] .num {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+  scale: 1.08;
+}
+
+.qText {
+  flex: 1;
 }
 
 .q {
@@ -58,7 +105,7 @@
 }
 
 .panel p {
-  padding: 0 20px 20px;
+  padding: 0 20px 20px 70px; /* lines up with the question text, past the number */
   color: var(--muted);
 }
 

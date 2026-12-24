@@ -1,0 +1,71 @@
+/* Overlaps the seam between Expertise and the ink band below. */
+.wrap {
+  position: relative;
+  z-index: 2;
+  height: 0;
+  overflow: visible;
+}
+
+.ribbon {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  top: 0;
+  translate: 0 -50%;
+  padding-block: clamp(14px, 2vw, 22px);
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+
+.ribbon:hover .track {
+  animation-play-state: paused;
+}
+
+.group {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 32px);
+  padding-right: clamp(18px, 2.4vw, 32px);
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 3vw, 2.4rem);
+  font-style: italic;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Every other word is outlined (stroke colour named explicitly: currentColor is transparent here). */
+.outline {
+  color: transparent;
+  -webkit-text-stroke: 1.2px var(--on-primary);
+}
+
+.star {
+  font-style: normal;
+  font-size: 0.6em;
+  opacity: 0.8;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

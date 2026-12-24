@@ -16,6 +16,17 @@ const fadeUp: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: motionTokens.duration.slow, ease } },
 };
 
+/* The kicker's rule draws in from the left, then the label slides after it. */
+const rule: Variants = {
+  hidden: { scaleX: 0 },
+  show: { scaleX: 1, transition: { duration: motionTokens.duration.slow, ease } },
+};
+
+const label: Variants = {
+  hidden: { opacity: 0, x: -motionTokens.distance.sm },
+  show: { opacity: 1, x: 0, transition: { duration: motionTokens.duration.slow, ease, delay: 0.15 } },
+};
+
 const words: Variants = {
   hidden: {},
   show: { transition: { staggerChildren: 0.055 } },
@@ -79,8 +90,11 @@ export default function SectionHeading({ id, title, kicker, intro, center, class
       variants={container}
     >
       {kicker && (
+        // Chapter number comes from a CSS counter, so hidden sections never leave a gap.
         <motion.p className="kicker" variants={fadeUp}>
-          {kicker}
+          <span className="kicker-num" aria-hidden />
+          <motion.span className="kicker-line" aria-hidden variants={rule} />
+          <motion.span variants={label}>{kicker}</motion.span>
         </motion.p>
       )}
       <AnimatedTitle id={id} text={title} />

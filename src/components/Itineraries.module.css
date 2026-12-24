@@ -1,6 +1,5 @@
-/* Flat band: one solid tone, no shadows. */
+/* Ink band: the one inverted chapter mid-page (tokens come from .ink). */
 .band {
-  background: var(--surface-2);
   /* Left edge of the page container, used to line the full-bleed track up with it. */
   --edge: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter)));
 }
@@ -74,15 +73,59 @@
   flex: 0 0 calc(100% - 48px);
   scroll-snap-align: start;
   display: grid;
-  background: var(--bg);
-  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   overflow: hidden;
+  /* Slides off to the side recede; the active one comes forward. */
+  opacity: 0.45;
+  scale: 0.96;
+  transition:
+    opacity var(--dur-slow) var(--ease-in-out),
+    scale var(--dur-slow) var(--ease-expo);
+}
+
+.slide[data-active] {
+  opacity: 1;
+  scale: 1;
 }
 
 .media {
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
+}
+
+.media img {
+  transition:
+    transform 1200ms var(--ease-expo),
+    filter 600ms var(--ease-in-out) !important;
+}
+
+.slide:hover .media img {
+  transform: scale(1.06) !important;
+}
+
+/* Oversized outlined slide number over the photo. */
+.index {
+  position: absolute;
+  right: 18px;
+  bottom: 6px;
+  z-index: 1;
+  font-family: var(--font-serif);
+  font-size: clamp(4rem, 9vw, 7rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.85);
+  translate: 0 12px;
+  opacity: 0;
+  transition: translate var(--dur-xslow) var(--ease-expo), opacity var(--dur-slow) var(--ease-in-out);
+  pointer-events: none;
+}
+
+.slide[data-active] .index {
+  translate: 0 0;
+  opacity: 1;
 }
 
 .duration {

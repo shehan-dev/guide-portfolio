@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent } from "rea
 import type { ExpertiseId } from "@/content/types";
 import { fmt, ui } from "@/content/ui";
 import { motionTokens, usePointerEffects } from "@/lib/motion";
-import { IconChevronLeft, IconChevronRight, IconClock } from "./Icons";
+import { IconArrowRight, IconChevronLeft, IconChevronRight, IconClock } from "./Icons";
 import IslandMap from "./IslandMap";
 import Magnetic from "./Magnetic";
 import Photo from "./Photo";
@@ -141,7 +141,7 @@ export default function Itineraries() {
   };
 
   return (
-    <section id="itineraries" className={`section ${styles.band}`} aria-labelledby="itineraries-title">
+    <section id="itineraries" className={`section ink ${styles.band}`} aria-labelledby="itineraries-title">
       <div className="container">
         <SectionHeading id="itineraries-title" kicker={ui.itineraries.kicker} title={ui.itineraries.title} intro={ui.itineraries.intro} />
 
@@ -206,8 +206,17 @@ export default function Itineraries() {
                 const img = galleryById[it.image];
                 const price = `${ui.itineraries.from} USD ${it.priceFrom.toLocaleString("en-US")}${it.priceTo ? `–${it.priceTo.toLocaleString("en-US")}` : ""}`;
                 return (
-                  <li key={it.id} className={styles.slide} aria-roledescription="slide" aria-label={`${i + 1} / ${count}: ${it.title}`}>
+                  <li
+                    key={it.id}
+                    className={styles.slide}
+                    data-active={i === index || undefined}
+                    aria-roledescription="slide"
+                    aria-label={`${i + 1} / ${count}: ${it.title}`}
+                  >
                     <div className={styles.media}>
+                      <span className={styles.index} aria-hidden>
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
                       {img && <Photo src={img.url} alt={img.title} fill sizes="(min-width: 1000px) 50vw, 90vw" draggable={false} />}
                       <span className={styles.duration}>
                         <IconClock size={14} /> {it.duration}
@@ -238,7 +247,7 @@ export default function Itineraries() {
                             className="btn btn--primary btn--sm"
                             message={fmt(ui.itineraries.whatsappMessage, { itinerary: it.title, duration: it.duration })}
                           >
-                            {ui.itineraries.book}
+                            {ui.itineraries.book} <IconArrowRight size={16} />
                           </WhatsAppButton>
                         </div>
                       </div>

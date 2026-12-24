@@ -30,6 +30,9 @@ export const motionTokens = {
   distance: { sm: 8, md: 16, lg: 24 },
   /** Spring for pointer-driven motion (magnetic, tilt, parallax): quick, no wobble. */
   spring: { stiffness: 260, damping: 26, mass: 0.6 },
+  /** Spring for hover pop-ups: a touch of overshoot, settles fast. */
+  pop: { type: "spring", stiffness: 420, damping: 22, mass: 0.7 },
+  /** Matching CSS curves live in globals.css: --ease-pop, --ease-expo. */
 } as const;
 
 /**

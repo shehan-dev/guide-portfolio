@@ -2,13 +2,18 @@
 
 import { fmt, ui } from "@/content/ui";
 import Flag from "./Flag";
-import { IconStar } from "./Icons";
+import { IconQuote, IconStar } from "./Icons";
 import { RevealGroup, RevealItem } from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { useContent } from "./SiteProvider";
 import styles from "./Testimonials.module.css";
 
-/** Wall of quotes in columns: every review visible at once, no carousel. */
+/**
+ * Pinboard of review cards on a dotted board. Each card rests at a slight angle;
+ * hovering one pops it forward (straightens, lifts, scales) while the rest of
+ * the board steps back. CSS-only, transform + opacity; every card stays fully
+ * readable without hover (touch, keyboard).
+ */
 export default function Testimonials() {
   const { testimonials } = useContent();
   if (testimonials.length === 0) return null; // no testimonials in the CMS yet
@@ -16,7 +21,7 @@ export default function Testimonials() {
   const dateFmt = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric" });
 
   return (
-    <section id="testimonials" className="section" aria-labelledby="testimonials-title">
+    <section id="testimonials" className="section section--dots" aria-labelledby="testimonials-title">
       <div className="container">
         <SectionHeading id="testimonials-title" kicker={ui.testimonials.kicker} title={ui.testimonials.title} center />
 
@@ -24,9 +29,15 @@ export default function Testimonials() {
           {testimonials.map((t) => (
             <RevealItem key={t.id} className={styles.cell}>
               <figure className={styles.card}>
+                <IconQuote size={56} className={styles.quoteMark} aria-hidden />
                 <div className={styles.rating} role="img" aria-label={fmt(ui.a11y.rating, { n: t.rating })}>
                   {Array.from({ length: 5 }, (_, s) => (
-                    <IconStar key={s} size={15} className={s < t.rating ? styles.starOn : styles.starOff} />
+                    <IconStar
+                      key={s}
+                      size={15}
+                      className={s < t.rating ? styles.starOn : styles.starOff}
+                      style={{ transitionDelay: `${s * 40}ms` }}
+                    />
                   ))}
                 </div>
                 <blockquote>

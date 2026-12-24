@@ -65,6 +65,32 @@
   font-weight: 700;
   font-size: 0.8rem;
   letter-spacing: 0.05em;
+  transition:
+    background-color var(--dur-med) var(--ease-in-out),
+    color var(--dur-med) var(--ease-in-out),
+    rotate var(--dur-med) var(--ease-pop),
+    scale var(--dur-med) var(--ease-pop);
+}
+
+.lang {
+  transition:
+    translate var(--dur-med) var(--ease-pop),
+    border-color var(--dur-med) var(--ease-in-out),
+    box-shadow var(--dur-med) var(--ease-in-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lang:hover {
+    translate: 0 -4px;
+    border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+    box-shadow: var(--shadow-md);
+  }
+  .lang:hover .langCode {
+    background: var(--primary);
+    color: var(--on-primary);
+    rotate: -12deg;
+    scale: 1.08;
+  }
 }
 
 .langBody {
@@ -136,6 +162,16 @@
 
 .cardBody h3 {
   font-size: 1.35rem;
+  /* Underline that draws in under the title on hover. */
+  background: linear-gradient(var(--primary), var(--primary)) no-repeat left bottom / 0% 2px;
+  transition: background-size var(--dur-slow) var(--ease-expo);
+  justify-self: start;
+  align-self: flex-start;
+  padding-bottom: 2px;
+}
+
+.card:hover .cardBody h3 {
+  background-size: 100% 2px;
 }
 
 .cardBody p {

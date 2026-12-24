@@ -34,7 +34,8 @@ export default function Faq() {
             aria-controls={`faq-panel-${f.id}`}
             onClick={() => setOpen(isOpen ? null : f.id)}
           >
-            <span>{f.question}</span>
+            <span className={styles.num} aria-hidden />
+            <span className={styles.qText}>{f.question}</span>
             <IconChevronDown size={20} className={styles.chevron} />
           </button>
         </h3>

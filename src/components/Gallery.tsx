@@ -69,11 +69,12 @@ export default function Gallery() {
               <motion.li
                 key={img.id}
                 className={styles.item}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, y: motionTokens.distance.lg, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, margin: "0px 0px -5% 0px" }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: motionTokens.duration.normal, ease: motionTokens.easing.smooth }}
+                // Neighbouring tiles cascade in rather than landing all at once.
+                transition={{ duration: motionTokens.duration.slow, ease: motionTokens.easing.smooth, delay: (i % 4) * 0.07 }}
               >
                 <button
                   type="button"

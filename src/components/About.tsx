@@ -1,7 +1,10 @@
 "use client";
 
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import Image from "next/image";
+import { useRef } from "react";
 import { ui } from "@/content/ui";
+import { motionTokens } from "@/lib/motion";
 import { initials } from "@/lib/site";
 import CountUp from "./CountUp";
 import { IconCheck, IconPin, IconShield } from "./Icons";
@@ -13,14 +16,31 @@ import styles from "./About.module.css";
 
 export default function About() {
   const { guide } = useContent();
+  const reduce = useReducedMotion();
+
+  // The photo drifts inside its frame as the section scrolls past (inner parallax).
+  const frameRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: frameRef, offset: ["start end", "end start"] });
+  const photoY = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["-6%", "6%"]);
 
   return (
     <section id="about" className="section" aria-labelledby="about-title">
       <div className={`container ${styles.grid}`}>
         <Reveal className={styles.portraitCol}>
-          <div className={styles.portrait}>
+          <div ref={frameRef} className={styles.portrait}>
+            {/* Curtain wipe: a panel in the page colour slides up off the photo. */}
+            <motion.span
+              className={styles.curtain}
+              aria-hidden
+              initial={{ scaleY: 1 }}
+              whileInView={{ scaleY: 0 }}
+              viewport={{ once: true, margin: "0px 0px -15% 0px" }}
+              transition={{ duration: motionTokens.duration.slow * 1.6, ease: motionTokens.easing.smooth, delay: 0.1 }}
+            />
             {guide.portrait ? (
-              <Image src={guide.portrait} alt={guide.name} fill sizes="(min-width: 900px) 40vw, 90vw" className={styles.portraitImg} />
+              <motion.div className={styles.portraitMove} style={{ y: photoY }}>
+                <Image src={guide.portrait} alt={guide.name} fill sizes="(min-width: 900px) 40vw, 90vw" className={styles.portraitImg} />
+              </motion.div>
             ) : (
               // Styled placeholder until the guide's real portrait is provided.
               <div className={styles.placeholder} role="img" aria-label={`${guide.name}, ${ui.about.portraitPlaceholder}`}>
